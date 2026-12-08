@@ -17,8 +17,10 @@ LINE = (
 
 
 def main():
+    # Gate guard: exactly one spoken line, 1 to 200 characters.
     assert "\n" not in LINE, "entry must be a single line"
     assert 1 <= len(LINE) <= 200, "entry must be 1 to 200 characters"
+    assert LINE.endswith("."), "a GPS line should sound finished"
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     try:
